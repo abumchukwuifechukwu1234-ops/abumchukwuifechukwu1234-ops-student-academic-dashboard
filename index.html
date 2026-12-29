@@ -810,7 +810,7 @@
   <p class="subtitle">Complete your current contact and delivery details so the Department can coordinate distribution of your Engineering practical logbook.</p>
 
   <div class="delivery-estimates">
-    <div class="delivery-estimate"><span>Students within Nigeria</span><strong>2–3 days</strong><p>Estimated delivery after dispatch to your stated address.</p></div>
+    <div class="delivery-estimate"><span>Students within Nigeria</span><strong>4-5 days</strong><p>Estimated delivery after dispatch to your stated address.</p></div>
     <div class="delivery-estimate"><span>Students outside Nigeria</span><strong>7 days</strong><p>Estimated delivery after dispatch to your stated international address.</p></div>
   </div>
   <div class="notice"><strong>Important:</strong> Please provide a complete, accurate address and an active phone number. The circular states that the Department aims to have the relevant logbooks reach students on or before Thursday, 7 January 2027, subject to the approved distribution arrangements. Review every field before submitting.</div>
@@ -848,7 +848,7 @@
       <h3>C. Delivery Estimate</h3>
       <div class="card" style="padding:16px;background:#f7fafb">
         <span class="data-label">Estimated delivery based on country</span>
-        <strong id="logbookDeliveryEstimate" style="display:block;color:var(--navy);font-size:20px;margin-top:7px">2–3 days within Nigeria</strong>
+        <strong id="logbookDeliveryEstimate" style="display:block;color:var(--navy);font-size:20px;margin-top:7px">4-5 days within Nigeria</strong>
         <p id="logbookDeliveryEstimateNote" class="form-hint" style="margin:7px 0 0">Your delivery estimate will update when you change the country above.</p>
       </div>
       <label class="consent-box" style="margin-top:15px"><input id="logbookDetailsConfirm" type="checkbox" required><span>I confirm that the student and delivery information provided above is accurate and that the phone number is active for delivery coordination.</span></label>
@@ -1553,7 +1553,7 @@ const logbookConfirmationDetails=document.getElementById('logbookConfirmationDet
 function isNigeriaCountry(value){return String(value||'').trim().toLowerCase()==='nigeria'}
 function updateLogbookDeliveryEstimate(){
   const domestic=isNigeriaCountry(logbookCountry?.value);
-  if(logbookEstimate)logbookEstimate.textContent=domestic?'2–3 days within Nigeria':'7 days outside Nigeria';
+  if(logbookEstimate)logbookEstimate.textContent=domestic?'4-5 days within Nigeria':'7 days outside Nigeria';
   if(logbookEstimateNote)logbookEstimateNote.textContent=domestic?'Estimated delivery for addresses within Nigeria.':'Estimated delivery for addresses outside Nigeria.';
 }
 logbookCountry?.addEventListener('input',updateLogbookDeliveryEstimate);
