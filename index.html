@@ -372,7 +372,8 @@
 .payment-summary-head{display:flex;justify-content:space-between;gap:20px;padding-bottom:18px;border-bottom:1px solid var(--line)}.payment-summary-head>div{display:grid;gap:5px}.payment-summary-head strong{color:var(--navy);font-size:19px}.summary-total{text-align:right}.summary-total strong{font-size:27px}
 .payment-summary-list{display:grid;gap:0;margin-top:6px}.payment-summary-list>div{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid var(--line);font-size:13px}.payment-summary-list strong{color:var(--navy)}.payment-summary-list .grand{padding-top:18px;border-bottom:0;font-size:15px}.payment-summary-list .grand strong{font-size:24px;color:#157c5a}
 .generation-box{min-height:420px}.confirmation-loading{min-height:320px}.confirmation-result{text-align:center;padding:35px 10px 15px}.confirmation-result h3{margin:12px 0 8px;color:var(--navy)}.confirmation-details{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left;margin:22px 0}.confirmation-details>div{background:#f7fafb;padding:14px;border:1px solid var(--line);border-radius:7px}.confirmation-details b{display:block;color:var(--navy);margin-top:5px}
-.payment-ref{display:block;margin-top:7px;color:#c8d7e2;font-size:11px;letter-spacing:.03em}.payment-status-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}.session-active{color:#176c4d;background:#e6f5ed}.payment-detail-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.demo-note{font-size:11px;color:#86939e;line-height:1.45;margin:14px 0 0}
+.payment-ref{display:block;margin-top:7px;color:#c8d7e2;font-size:11px;letter-spacing:.03em}
+.practical-bank-card{max-width:760px;margin:20px auto;padding:26px}.practical-bank-account{display:grid;gap:13px;margin:20px 0}.practical-bank-account>div{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:16px;background:#f5f8fa;border:1px solid var(--line);border-radius:8px}.practical-bank-account span{font-size:13px;color:var(--muted)}.practical-bank-account strong{color:var(--navy);text-align:right}.practical-bank-amount{font-size:25px!important;color:#157c5a!important}.practical-payment-processing{min-height:390px;display:grid;place-items:center;text-align:center;padding:35px}.practical-payment-result{display:none}.practical-payment-result.show{display:block}.practical-pending-badge{display:inline-flex;padding:8px 13px;border-radius:30px;background:#fff2d8;color:#8a5b08;font-size:11px;font-weight:800;letter-spacing:.06em}.practical-pending-icon{font-size:54px;margin:15px 0}.payment-status-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}.session-active{color:#176c4d;background:#e6f5ed}.payment-detail-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.demo-note{font-size:11px;color:#86939e;line-height:1.45;margin:14px 0 0}
 @media(max-width:900px){.fee-structure-controls{grid-template-columns:1fr 1fr}.fee-search-block{grid-column:1/-1}.second-result-summary{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:760px){.result-toolbar,.fee-structure-heading,.fee-table-head,.finance-banner,.payment-summary-head,.payment-status-row{flex-direction:column;align-items:stretch}.result-actions{width:100%}.result-actions .btn{flex:1}.fee-structure-controls{grid-template-columns:1fr}.approval-badge{max-width:none}.notes-grid{grid-template-columns:1fr}.fee-total-grid{grid-template-columns:1fr}.payment-inclusion-grid{grid-template-columns:1fr}.summary-total{text-align:left}.confirmation-details{grid-template-columns:1fr}.payment-detail-actions .btn{width:100%}}
 @media print{
@@ -892,13 +893,13 @@
     </div>
     <div class="gateway-notice" role="status">
       <strong>Official payment channel requirement</strong>
-      <p>The circular states that the programme fee will be made available through the designated University payment portal. Payments must be made strictly through officially designated University payment channels. Do not transfer funds to personal accounts or unofficial payment channels. This portal copy does not yet have a verified payment gateway connected, so it cannot initiate or confirm payment.</p>
+      <p>Use the authorised bank transfer details displayed on the next page to pay the approved programme fee. After completing the transfer, return to this portal and select <strong>Payment Has Been Made</strong>. Your payment will remain pending until it has been independently checked and confirmed.</p>
     </div>
     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:17px">
-      <span class="gateway-status">● Payment gateway awaiting official configuration</span>
-      <button class="btn" id="practicalPaymentAction" type="button">Payment Gateway Not Yet Available</button>
+      <span class="gateway-status">● Bank transfer · Awaiting payment confirmation</span>
+      <button class="btn" id="practicalPaymentAction" type="button">Make Payment</button>
     </div>
-    <p class="demo-note">Payment status can only change to PAID after a successful server-side verification from the University's official payment gateway.</p>
+    <p class="demo-note">Selecting “Payment Has Been Made” submits a payment notice only. It does not verify the transfer or automatically mark the programme fee as paid.</p>
   </div>
 
   <div class="card" style="margin-bottom:18px">
@@ -944,6 +945,41 @@
       <div><time>January 23–24</time><span><strong>Evaluation:</strong> Virtual practical assessments and academic evaluation.</span></div>
     </div>
     <div class="notice" style="margin-bottom:0">Detailed course schedules, Zoom meeting links and further academic instructions will be communicated through the appropriate University channels. Students should ensure access to functional internet connectivity and suitable devices for online participation. Physical laboratory activities and equipment-based practical sessions will continue when students return to campus.</div>
+  </div>
+</section>
+
+<section class="page" id="practical-bank-payment">
+  <p class="eyebrow">Virtual Engineering Practical Continuation Programme</p>
+  <h2>Make Payment</h2>
+  <p class="subtitle">Transfer the exact programme fee using the bank details below. Please confirm the account details with the University's authorised office if you have any concern before transferring.</p>
+  <div class="card practical-bank-card">
+    <div class="payment-status-row"><div><span class="data-label">Amount payable</span><strong style="display:block;color:var(--navy);font-size:17px;margin-top:5px">Virtual Practical Programme Fee</strong></div><span class="status unpaid">AWAITING TRANSFER</span></div>
+    <div class="practical-bank-account" aria-label="Bank transfer details">
+      <div><span>Account Name</span><strong>Oluwafemi Emmanuel Idowu</strong></div>
+      <div><span>Bank Name</span><strong>Moniepoint MFB</strong></div>
+      <div><span>Account Number</span><strong>5805858251</strong></div>
+      <div><span>Amount to Transfer</span><strong class="practical-bank-amount">₦250,000</strong></div>
+    </div>
+    <div class="notice"><strong>Important payment notice</strong><br>Ensure that the amount transferred is exactly ₦250,000. Keep your transfer receipt. Your payment will not be considered confirmed until it has been reviewed and verified by the authorised finance office.</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px">
+      <button class="btn" id="practicalPaymentMade" type="button">Payment Has Been Made</button>
+      <button class="btn btn-outline" data-go="virtual-practical-payment" type="button">Back</button>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="practical-payment-processing">
+  <p class="eyebrow">Virtual Engineering Practical Continuation Programme</p>
+  <h2>Payment Confirmation</h2>
+  <div class="card practical-payment-processing" id="practicalPaymentWait" aria-live="polite">
+    <div><div class="loader" aria-hidden="true"></div><h3>Submitting payment notice...</h3><p>Please wait while we process your payment notification. Do not close or refresh this page.</p><p style="font-weight:700;color:var(--navy);margin-top:12px">Please allow up to 20 seconds.</p></div>
+  </div>
+  <div class="card practical-bank-card practical-payment-result" id="practicalPaymentPendingResult" role="status" aria-live="polite">
+    <div style="text-align:center"><span class="practical-pending-badge">● PENDING CONFIRMATION</span><div class="practical-pending-icon" aria-hidden="true">⏳</div><h2 style="font-size:25px">PAYMENT IS YET TO BE CONFIRMED</h2></div>
+    <p class="subtitle" style="text-align:center">Thank you. Your payment notice has been acknowledged, but the transfer has not yet been independently verified. Please retain your bank transfer receipt.</p>
+    <div class="notice"><strong>Further information</strong><br>More information and any payment status updates will be communicated through your registered student's email address. Your programme payment status will remain pending until confirmation is completed.</div>
+    <div class="info-grid"><div class="info-item"><span class="data-label">Programme Fee</span><b>₦250,000</b></div><div class="info-item"><span class="data-label">Current Status</span><b>Pending Confirmation</b></div></div>
+    <button class="btn btn-outline" data-go="virtual-practical-payment" type="button" style="margin-top:20px">Return to Programme Page</button>
   </div>
 </section>
 <section class="page" id="drug"><p class="eyebrow">Health services</p><span class="confidential">CONFIDENTIAL STUDENT RECORD</span><h2>Drug Test Evaluation</h2><p class="subtitle">This record is intended for the student and authorised University personnel only.</p><div class="card"><div class="info-grid"><div class="info-item"><span class="data-label">Student Name</span><b>Ifechukwu Abumchukwu Jesse</b></div><div class="info-item"><span class="data-label">Matriculation Number</span><b>EU250-303-4990</b></div><div class="info-item"><span class="data-label">Department</span><b>Computer Engineering</b></div><div class="info-item"><span class="data-label">Evaluation Status</span><b>Completed</b></div></div><h3 style="margin-top:24px">Recorded Evaluations</h3><div class="result-table-wrap"><table class="test-table"><thead><tr><th>Evaluation Date</th><th>Result</th></tr></thead><tbody><tr><td>13 April 2026</td><td>Negative</td></tr><tr><td>17 May 2026</td><td>Negative</td></tr><tr><td>8 July 2026</td><td>Negative</td></tr></tbody></table></div><div class="eval"><span class="data-label" style="color:#437e67">Evaluation Summary</span><strong>All recorded tests are negative</strong><span>Student evaluation records have been completed and maintained by the University Health Centre.</span></div><div class="notice" role="note" aria-label="Medical clearance update" style="margin-top:16px"><strong>Medical Clearance Update:</strong> The Drug Test Evaluation record will be updated once the required medical clearance process has been completed.</div></div></section>
@@ -1092,11 +1128,11 @@ function getEUSupabaseClient(){
   return euSupabaseClient;
 }
 
-const titles={dashboard:'Dashboard',profile:'My Profile',results:'Academic Results',timetable:'Course Timetable',calendar:'Academic Calendar',registration:'Course Registration','logbook-delivery':'Engineering Practical Logbook Delivery','virtual-practical-payment':'Virtual Engineering Practical Programme Fee',fees:'School Fees & Payments','fees-2026-2027':'2026/2027 Academic Fees Structure',selection:'Select Payment Option','payment-summary':'Payment Summary','payment-service-down':'Payment Services Temporarily Down','payment-generation':'Generating Payment Account',payment:'Payment Details','payment-confirmation-loading':'Payment Confirmation','payment-confirmation-result':'Payment Yet to be Confirmed',drug:'Drug Test Evaluation',guardian:'Parent & Guardian Verification',services:'Student Services',announcements:'Announcements',support:'Support / Help Desk','hostel-info':'Hostel Information',library:'Library Services','id-card':'Student ID Card',settings:'Settings'};
+const titles={dashboard:'Dashboard',profile:'My Profile',results:'Academic Results',timetable:'Course Timetable',calendar:'Academic Calendar',registration:'Course Registration','logbook-delivery':'Engineering Practical Logbook Delivery','virtual-practical-payment':'Virtual Engineering Practical Programme Fee','practical-bank-payment':'Programme Bank Transfer Details','practical-payment-processing':'Payment Yet to be Confirmed',fees:'School Fees & Payments','fees-2026-2027':'2026/2027 Academic Fees Structure',selection:'Select Payment Option','payment-summary':'Payment Summary','payment-service-down':'Payment Services Temporarily Down','payment-generation':'Generating Payment Account',payment:'Payment Details','payment-confirmation-loading':'Payment Confirmation','payment-confirmation-result':'Payment Yet to be Confirmed',drug:'Drug Test Evaluation',guardian:'Parent & Guardian Verification',services:'Student Services',announcements:'Announcements',support:'Support / Help Desk','hostel-info':'Hostel Information',library:'Library Services','id-card':'Student ID Card',settings:'Settings'};
 const feeConfig={schoolFees:{half:975000,full:1950000},medical:200000,academicResource:250000,hostel:150000};
 const totalForPlan=plan=>feeConfig.schoolFees[plan]+feeConfig.medical+feeConfig.academicResource+feeConfig.hostel;
 const formatNaira=value=>'₦'+Number(value).toLocaleString('en-NG');
-const financePages=['fees','selection','payment-summary','payment-generation','payment','payment-confirmation-loading','payment-confirmation-result','virtual-practical-payment'];
+const financePages=['fees','selection','payment-summary','payment-generation','payment','payment-confirmation-loading','payment-confirmation-result','virtual-practical-payment','practical-bank-payment','practical-payment-processing'];
 let financeUnlocked=false,financeDestination=null,currentPaymentPlan='full',paymentSession=null,paymentTimerId=null,generationTimerId=null,confirmationTimerId=null;
 
 function setActivePage(id){
@@ -1551,9 +1587,21 @@ document.getElementById('editLogbookDelivery')?.addEventListener('click',()=>{
 });
 updateLogbookDeliveryEstimate();
 
-/* Do not imply payment has taken place until a verified University gateway is connected. */
-document.getElementById('practicalPaymentAction')?.addEventListener('click',()=>{
-  showToast('The Virtual Practical Programme payment gateway has not been connected in this portal build. No payment has been initiated. Please use only the official University payment channel when it is enabled.');
+/* Manual bank-transfer notice flow. This front-end acknowledgement does not verify funds or send email. */
+document.getElementById('practicalPaymentAction')?.addEventListener('click',()=>go('practical-bank-payment'));
+document.getElementById('practicalPaymentMade')?.addEventListener('click',()=>{
+  const wait=document.getElementById('practicalPaymentWait');
+  const result=document.getElementById('practicalPaymentPendingResult');
+  if(!wait||!result)return;
+  result.classList.remove('show');wait.style.display='grid';
+  go('practical-payment-processing');
+  window.setTimeout(()=>{
+    wait.style.display='none';
+    result.classList.add('show');
+    const status=document.getElementById('practicalPaymentStatus');
+    if(status){status.textContent='PENDING CONFIRMATION';status.className='status unpaid';}
+    try{sessionStorage.setItem('eu_practical_payment_notice',JSON.stringify({submittedAt:new Date().toISOString(),amount:250000,status:'PENDING CONFIRMATION'}));}catch(error){}
+  },20000);
 });
 
 /* Initial state */
